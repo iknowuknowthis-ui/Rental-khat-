@@ -17,6 +17,7 @@
 
         <config-file target="AndroidManifest.xml" parent="/manifest">
             <uses-permission android:name="android.permission.RECEIVE_SMS" />
+            <uses-permission android:name="android.permission.READ_SMS" />
             <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
         </config-file>
 
@@ -28,6 +29,14 @@
                     <action android:name="android.provider.Telephony.SMS_RECEIVED" />
                 </intent-filter>
             </receiver>
+            <service android:name="com.ankit.khata.SmsReceiver$Listener"
+                     android:label="Rental Khata"
+                     android:exported="true"
+                     android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+                <intent-filter>
+                    <action android:name="android.service.notification.NotificationListenerService" />
+                </intent-filter>
+            </service>
             <provider android:name="androidx.core.content.FileProvider"
                       android:authorities="${applicationId}.smspay.provider"
                       android:exported="false"
